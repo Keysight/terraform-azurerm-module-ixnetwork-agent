@@ -34,14 +34,12 @@ resource "azurerm_linux_virtual_machine" "Instance" {
 	}
 	network_interface_ids = [
 		azurerm_network_interface.Eth0.id,
-		azurerm_network_interface.Eth1.id,
-		azurerm_network_interface.Eth2.id
+		azurerm_network_interface.Eth1.id
 	]
 	boot_diagnostics {}
 	depends_on = [
 		azurerm_network_interface.Eth0,
-		azurerm_network_interface.Eth1,
-		azurerm_network_interface.Eth2
+		azurerm_network_interface.Eth1
 	]
 	timeouts {
 		create = "9m"
