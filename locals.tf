@@ -1,7 +1,7 @@
 locals {
 	AdminUserName = var.AdminUserName
 	DisablePasswordAuthentication = var.DisablePasswordAuthentication
-	DnsLabel = replace(lower("${local.Preamble}-dns"), "_", "-")
+	DnsLabel = replace(replace(lower("${local.Preamble}-dns"), "_", "-"), ".", "-")
 	EnableAcceleratedNetworking = false
 	EnableIpForwarding = var.EnableIpForwarding
 	Eth0IpAddress = var.Eth0IpAddress
